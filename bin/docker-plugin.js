@@ -206,7 +206,7 @@ const dockerRun = async () => {
     try {
         container = await docker.createContainer(createOptions)
         // copy entrypoint file to root directory
-        container.putArchive(arch, { path: path.dirname(ENTRYPOINT_PATH) })
+        await container.putArchive(arch, { path: path.dirname(ENTRYPOINT_PATH) })
         if(docker.modem.host) printInfo('docker host: ' + docker.modem.protocol + '://' + docker.modem.host)
         printInfo(`Container ready: name: [${createOptions.name}], image: [${imageName}], keep: ${!autoRemove}, keep named volumes: ${autoRemoveNamedVolumes}`)
 
